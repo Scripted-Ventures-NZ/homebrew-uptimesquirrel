@@ -6,6 +6,7 @@ class UptimesquirrelAgent < Formula
   url "https://app.uptimesquirrel.com/downloads/agent/uptimesquirrel_agent_macos.py?v=2.2.0"
   version "2.2.0"
   sha256 "be2219d7ef775113d4fc45cf5b3450cfe6e7ae8d92a7b9f87c65ed6dd0df2eaf"
+  revision 1
 
   depends_on "python@3.11"
 
@@ -68,6 +69,22 @@ class UptimesquirrelAgent < Formula
   resource "attrs" do
     url "https://files.pythonhosted.org/packages/source/a/attrs/attrs-25.3.0.tar.gz"
     sha256 "75d7cefc7fb576747b2c81b4442d4d4a1ce0900973527c011d1030fd3bf4af1b"
+  end
+
+  # aiohttp, yarl and aiosignal need these too. Without them the agent starts, but runs no checks.
+  resource "aiohappyeyeballs" do
+    url "https://files.pythonhosted.org/packages/26/30/f84a107a9c4331c14b2b586036f40965c128aa4fee4dda5d3d51cb14ad54/aiohappyeyeballs-2.6.1.tar.gz"
+    sha256 "c3f9d0113123803ccadfdf3f0faa505bc78e6a72d1cc4806cbd719826e943558"
+  end
+
+  resource "propcache" do
+    url "https://files.pythonhosted.org/packages/a6/16/43264e4a779dd8588c21a70f0709665ee8f611211bdd2c87d952cfa7c776/propcache-0.3.2.tar.gz"
+    sha256 "20d7d62e4e7ef05f221e0db2856b979540686342e7dd9973b815599c7057e168"
+  end
+
+  resource "typing-extensions" do
+    url "https://files.pythonhosted.org/packages/98/5a/da40306b885cc8c09109dc2e1abd358d5684b1425678151cdaed4731c822/typing_extensions-4.14.1.tar.gz"
+    sha256 "38b39f4aeeab64884ce9f74c94263ef78f3c22467c8724005483154c26648d36"
   end
 
   resource "task-manager" do
@@ -213,8 +230,7 @@ class UptimesquirrelAgent < Formula
       Network interfaces can be configured in:
         #{etc}/uptimesquirrel/networks.json
 
-      Note: The agent service will be automatically restarted after upgrades.
-      If the version doesn't update after 'brew upgrade', run:
+      An upgrade does not restart the agent. To run the new version:
         brew services restart uptimesquirrel-agent
     EOS
   end
