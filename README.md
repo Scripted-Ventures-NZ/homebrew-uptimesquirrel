@@ -5,9 +5,10 @@ This is the official Homebrew tap for [UptimeSquirrel](https://uptimesquirrel.co
 ## Quick Start
 
 ```bash
-brew tap scripted-ventures-nz/uptimesquirrel
-brew install uptimesquirrel-agent
+brew install scripted-ventures-nz/uptimesquirrel/uptimesquirrel-agent
 ```
+
+Use the full name. Homebrew 7 refuses the short one, because this tap is not one of its own.
 
 ## What is UptimeSquirrel?
 
@@ -15,19 +16,13 @@ UptimeSquirrel is a comprehensive monitoring platform that helps you track the h
 
 ## Installation
 
-### 1. Add the Tap
+### 1. Install the Agent
 
 ```bash
-brew tap scripted-ventures-nz/uptimesquirrel
+brew install scripted-ventures-nz/uptimesquirrel/uptimesquirrel-agent
 ```
 
-### 2. Install the Agent
-
-```bash
-brew install uptimesquirrel-agent
-```
-
-### 3. Configure
+### 2. Configure
 
 Get your agent key from [app.uptimesquirrel.com/agents](https://app.uptimesquirrel.com/agents), then:
 
@@ -38,7 +33,7 @@ nano /usr/local/etc/uptimesquirrel/agent.conf
 # Add your agent key to the [api] section
 ```
 
-### 4. Start the Service
+### 3. Start the Service
 
 ```bash
 # Start and enable auto-start
@@ -89,8 +84,7 @@ tail -f /usr/local/var/log/uptimesquirrel/agent.error.log
 ## Updating
 
 ```bash
-brew update
-brew upgrade uptimesquirrel-agent
+brew update && brew upgrade scripted-ventures-nz/uptimesquirrel/uptimesquirrel-agent && brew services restart uptimesquirrel-agent
 ```
 
 ## Uninstalling
@@ -103,7 +97,7 @@ brew services stop uptimesquirrel-agent
 brew uninstall uptimesquirrel-agent
 
 # Remove the tap (optional)
-brew untap uptimesquirrel/uptimesquirrel
+brew untap scripted-ventures-nz/uptimesquirrel
 
 # Remove configuration (optional)
 rm -rf /usr/local/etc/uptimesquirrel
@@ -122,7 +116,7 @@ rm -rf /usr/local/etc/uptimesquirrel
 The agent needs appropriate permissions to collect system metrics. If you encounter issues:
 
 ```bash
-sudo brew services restart uptimesquirrel-agent
+brew services restart uptimesquirrel-agent
 ```
 
 ### Not seeing metrics?
