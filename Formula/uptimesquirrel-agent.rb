@@ -3,9 +3,9 @@ class UptimesquirrelAgent < Formula
 
   desc "System monitoring agent for UptimeSquirrel with check execution support"
   homepage "https://uptimesquirrel.com"
-  url "https://app.uptimesquirrel.com/downloads/agent/uptimesquirrel_agent_macos.py?v=2.2.1"
-  version "2.2.1"
-  sha256 "331f52ad9e68c695245a5cd5b26685ca116e8961546430d8951cb93bb8219f39"
+  url "https://app.uptimesquirrel.com/downloads/agent/uptimesquirrel_agent_macos.py?v=2.2.2"
+  version "2.2.2"
+  sha256 "142ae1c1fc986635b67cd1a63d90bfa90f96e898e8a4dd3d36d08d9504ac9b0d"
 
   depends_on "python@3.11"
 
@@ -87,13 +87,13 @@ class UptimesquirrelAgent < Formula
   end
 
   resource "task-manager" do
-    url "https://app.uptimesquirrel.com/downloads/agent/task_manager_macos.py?v=2.2.1"
+    url "https://app.uptimesquirrel.com/downloads/agent/task_manager_macos.py?v=2.2.2"
     sha256 "6ed3cc50a0e34c5326c72b6d75c78773abe501499073e8008242b0e07bc3afb1"
   end
 
   resource "check-executor" do
-    url "https://app.uptimesquirrel.com/downloads/agent/check_executor_macos.py?v=2.2.1"
-    sha256 "879de41eee67ac20a4c71916213c51d2ef7ff780e01e77d4ed2bfae0358742b9"
+    url "https://app.uptimesquirrel.com/downloads/agent/check_executor_macos.py?v=2.2.2"
+    sha256 "585648d276db4f517dae75b6786d416a150eda408ad4193a61c63b2e466b278a"
   end
 
   def install
